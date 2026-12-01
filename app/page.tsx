@@ -3,6 +3,7 @@ import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
 import { PillarsSection } from "@/components/PillarsSection";
 import { ProblemSolutionSection } from "@/components/ProblemSolutionSection";
+import { RoadmapSection } from "@/components/RoadmapSection";
 
 export default function HomePage() {
   return (
@@ -13,6 +14,7 @@ export default function HomePage() {
           <HeroSection />
           <ProblemSolutionSection />
           <PillarsSection />
+          <RoadmapSection />
         </main>
       </div>
     </MotionProvider>
