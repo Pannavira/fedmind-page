@@ -77,7 +77,7 @@ export function Footer() {
                   />
                   <span>
                     <strong className="font-semibold text-[#0F172A]">
-                      Tim Penelti FED-MIND
+                      Tim Peneliti FED-MIND
                     </strong>{" "}
                     <span className="text-slate-400" aria-hidden="true">
                       •
