@@ -15,11 +15,11 @@ import { MobileAppMockup } from "./MobileAppMockup";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden border-b border-slate-200/70 bg-[#F8FAFC] pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28">
-      {/* Subtle Clinical Dot Grid + Calm Ambient Accents */}
+    <section className="relative z-0 overflow-x-clip bg-[#F8FAFC] pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28">
+      {/* Subtle Clinical Dot Grid + Calm Ambient Accents (feathered at bottom for seamless scroll) */}
       <div
         aria-hidden="true"
-        className="clinical-grid-bg pointer-events-none absolute inset-0 opacity-75"
+        className="clinical-grid-bg hero-grid-fade pointer-events-none absolute inset-0 opacity-75"
       />
       <div
         aria-hidden="true"
@@ -27,10 +27,10 @@ export function HeroSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 h-[380px] w-[380px] rounded-full bg-teal-200/30 blur-3xl"
+        className="pointer-events-none absolute -bottom-28 -left-24 h-[400px] w-[400px] rounded-full bg-teal-200/25 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Academic & Clinical Value Proposition */}
           <motion.div

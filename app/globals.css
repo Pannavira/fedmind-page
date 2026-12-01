@@ -65,6 +65,22 @@ h4,
   background-size: 28px 28px;
 }
 
+/* Soft bottom dissolve so the hero dot matrix transitions seamlessly into the next section */
+.hero-grid-fade {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    transparent 100%
+  );
+}
+
 /* Accessible tab underline indicator (WCAG 1.4.1 & Forced Colors safe) */
 [role="tab"] {
   position: relative;

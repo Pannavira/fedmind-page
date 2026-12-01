@@ -158,12 +158,12 @@ export const INNOVATIONS_LIST = [
   {
     title: "Analisis Multimodal Objektif",
     description:
-      "Menggabungkan sinyal verbal dan non-verbal secara terintegrasi—teks, prosodi suara, ekspresi wajah, serta arah tatapan (eye gaze).",
+      "Menggabungkan sinyal verbal dan non-verbal secara terintegrasi. Teks (transkrip audio), prosodi suara, ekspresi wajah, serta arah tatapan (eye gaze).",
   },
   {
     title: "Privasi Terjaga (Federated Learning)",
     description:
-      "Data mentah tetap berada sepenuhnya di perangkat pengguna; hanya pembaruan parameter model yang diagregasi secara kolaboratif.",
+      "Data mentah tetap berada sepenuhnya di perangkat pengguna. Hanya pembaruan parameter model yang diagregasi secara kolaboratif.",
   },
   {
     title: "Transparansi Klinis (SHAP & LIME)",
@@ -387,6 +387,24 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
 
 export const GITHUB_RELEASES_URL =
   "https://github.com/Pannavira/fedmind-mobile-app/releases";
+
+export const COMPARISON_DIMENSIONS = [
+  {
+    dimension: "Sumber Indikator Klinis",
+    legacy: "Kuesioner self-report tunggal atau analisis satu modalitas (teks saja)",
+    fedmind: "Multimodal Fusion untuk teks (MentalBERT), audio prosodi (MFCC/pitch), dan visual (ekspresi & eye gaze)",
+  },
+  {
+    dimension: "Arsitektur Privasi Data",
+    legacy: "Data mentah diunggah ke server terpusat. Kebocoran privasi medis",
+    fedmind: "Federated Learning (FedAvg) on-device. Hanya bobot parameter terenkripsi yang diagregasi ke server terpusat",
+  },
+  {
+    dimension: "Hasil Prediksi Model",
+    legacy: "Skor probabilitas black-box atau bobot attention internal yang abstrak",
+    fedmind: "Ringkasan SHAP & LIME + analisis temporal yang teruji keterbacaannya bersama praktisi",
+  },
+];
 
 export const INSTALLATION_STEPS = [
   {
