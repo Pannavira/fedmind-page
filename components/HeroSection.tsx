@@ -1,5 +1,6 @@
 "use client";
 
+import { Caveat } from "next/font/google";
 import {
   ArrowRight,
   Cpu,
@@ -12,6 +13,13 @@ import {
 import { motion } from "framer-motion";
 import { GITHUB_RELEASES_URL } from "@/lib/fedmind-data";
 import { MobileAppMockup } from "./MobileAppMockup";
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+  fallback: ["Segoe Print", "Bradley Hand", "cursive"],
+});
 
 export function HeroSection() {
   return (
@@ -177,7 +185,43 @@ export function HeroSection() {
             }}
             className="lg:col-span-5"
           >
-            <MobileAppMockup />
+            <div className="relative mx-auto w-full max-w-[385px] lg:max-w-[404px]">
+              <MobileAppMockup />
+
+              {/* Subtle muted hand-drawn "try me" note on the right side of the phone */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-36 left-[calc(100%+6px)] z-20 hidden select-none flex-col items-start text-slate-400/90 md:flex lg:hidden xl:flex min-[1360px]:left-[calc(100%+14px)]"
+              >
+                <span
+                  className={`${caveat.className} ml-3 -rotate-6 text-[23px] leading-none font-semibold tracking-wide whitespace-nowrap`}
+                >
+                  try me
+                </span>
+                <svg
+                  width="68"
+                  height="42"
+                  viewBox="0 0 68 42"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="mt-0.5 overflow-visible"
+                >
+                  <path
+                    d="M50 3C48.5 21 31 32.5 5.5 30.5"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M16.5 23.5C12 26.8 8.5 28.8 5 30.5C8.8 32.8 12.2 35.2 15.5 38"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
             <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-xs text-slate-500">
               <ShieldCheck className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
               <span>
