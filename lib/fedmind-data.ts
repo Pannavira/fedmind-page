@@ -256,89 +256,43 @@ export const PILLARS: PillarItem[] = [
 export interface WorkflowPhase {
   step: number;
   code: string;
-  title: string;
   shortTitle: string;
+  title: string;
   description: string;
-  inputs: string[];
-  process: string;
-  outputs: string[];
-  metricsLabel: string;
-  metrics: { label: string; value: string }[];
+  badge: string;
+  accent: "teal" | "sky" | "indigo";
 }
 
 export const WORKFLOW_PHASES: WorkflowPhase[] = [
   {
     step: 1,
-    code: "Fase 1",
-    title: "Pra-pemrosesan Lokal & Partisi Data",
-    shortTitle: "Pra-pemrosesan Lokal",
+    code: "01",
+    shortTitle: "Cerita di Ponsel",
+    title: "Cerita Singkat di Ponsel",
     description:
-      "Ekstraksi fitur teks, audio, dan visual dilakukan secara lokal di perangkat klien beserta simulasi distribusi klien IID dan non-IID untuk mencerminkan keberagaman populasi nyata.",
-    inputs: [
-      "Input teks/transkrip sesi lokal",
-      "Sinyal audio mentah (denoising lokal)",
-      "Frame visual wajah & arah tatapan",
-    ],
-    process:
-      "Pipeline ekstraksi mengubah sinyal mentah menjadi vektor fitur terkompresi (embedding BERT, MFCC/pitch/spektrogram, landmark & eye gaze) tanpa menyimpannya ke server eksternal.",
-    outputs: [
-      "Vektor fitur multimodal terenkapsulasi",
-      "Partisi klien IID & non-IID terkalibrasi",
-    ],
-    metricsLabel: "Fokus Tahap 1",
-    metrics: [
-      { label: "Lokasi Data Mentah", value: "100% Lokal" },
-      { label: "Modalitas Aktif", value: "3 Kanal" },
-      { label: "Skenario Distribusi", value: "IID & Non-IID" },
-    ],
+      "Cukup bercerita 2–3 menit. Ponsel membaca kata, nada suara, dan ekspresi wajah langsung di tempat.",
+    badge: "Rekaman langsung dihapus • 100% di ponsel",
+    accent: "teal",
   },
   {
     step: 2,
-    code: "Fase 2",
-    title: "Pelatihan Federated (FedAvg) & Evaluasi",
-    shortTitle: "Pelatihan FedAvg",
+    code: "02",
+    shortTitle: "Privasi Terkunci",
+    title: "Makin Pintar Tanpa Kirim Data",
     description:
-      "Pelatihan lokal berlangsung di tiap klien, dilanjutkan pengiriman pembaruan parameter terenkripsi, agregasi pada server global, dan evaluasi performa menggunakan metrik AUC, F1-Score, dan Recall.",
-    inputs: [
-      "Model global awal dari koordinator",
-      "Dataset fitur lokal pada masing-masing klien",
-    ],
-    process:
-      "Tiap perangkat memperbarui bobot secara lokal lalu hanya mengirim pembaruan parameter terenkripsi. Server melakukan agregasi FedAvg dan mengevaluasi generalisasi lintas klien.",
-    outputs: [
-      "Model global teragregasi (FedAvg)",
-      "Laporan evaluasi AUC, F1-Score, dan Recall",
-    ],
-    metricsLabel: "Metrik Evaluasi Utama",
-    metrics: [
-      { label: "Diskriminasi Klinis", value: "AUC-ROC" },
-      { label: "Keseimbangan Kelas", value: "F1-Score" },
-      { label: "Sensitivitas Deteksi", value: "Recall" },
-    ],
+      "Cerita pribadi tetap terkunci di ponsel. Hanya pola belajar terenkripsi yang digabung agar aplikasi makin akurat.",
+    badge: "Server tidak pernah melihat cerita atau rekaman Anda",
+    accent: "sky",
   },
   {
     step: 3,
-    code: "Fase 3",
-    title: "Integrasi XAI Klinis & Optimasi Mobile",
-    shortTitle: "XAI Klinis & Mobile",
+    code: "03",
+    shortTitle: "Hasil Jelas",
+    title: "Ringkasan Jelas dalam Detik",
     description:
-      "Penyusunan ringkasan penjelasan SHAP/LIME yang informatif, pelaksanaan uji keterbacaan bersama psikolog, serta optimasi model ringan agar berjalan efisien di perangkat seluler.",
-    inputs: [
-      "Model multimodal federated terlatih",
-      "Umpan balik uji keterbacaan mitra psikolog",
-    ],
-    process:
-      "Komputasi atribusi SHAP/LIME dan agregasi temporal diringkas menjadi kartu indikator klinis, diiringi kuantisasi serta pemangkasan model untuk inferensi edge berlatensi rendah.",
-    outputs: [
-      "Ringkasan klinis SHAP & LIME siap baca",
-      "Prototipe aplikasi Android ringan (~45 MB)",
-    ],
-    metricsLabel: "Target Kesiapan Edge",
-    metrics: [
-      { label: "Ukuran Paket APK", value: "~45 MB" },
-      { label: "Validasi Keterbacaan", value: "Mitra Psikolog" },
-      { label: "Target Platform", value: "Android 10+" },
-    ],
+      "Langsung tampil alasan kondisi Anda dalam bahasa sederhana, mudah dibaca sendiri maupun dibawa ke psikolog.",
+    badge: "Ditinjau psikolog • Ringan di Android (~45 MB)",
+    accent: "indigo",
   },
 ];
 
