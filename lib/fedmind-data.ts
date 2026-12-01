@@ -8,8 +8,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Masalah & Solusi", href: "#problem-solution", id: "problem-solution" },
   { label: "Tiga Pilar AI", href: "#pillars-section", id: "pillars-section" },
   { label: "Alur Sistem", href: "#workflow-section", id: "workflow-section" },
-  { label: "Peta Jalan", href: "#roadmap-section", id: "roadmap-section" },
-  { label: "Unduh Aplikasi", href: "#download-section", id: "download-section" },
+  { label: "Road Map", href: "#roadmap-section", id: "roadmap-section" },
 ];
 
 export interface ShapFeature {
