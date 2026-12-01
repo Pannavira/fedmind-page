@@ -377,29 +377,28 @@ export const COMPARISON_DIMENSIONS = [
   },
 ];
 
-export const INSTALLATION_STEPS = [
+export const CLINICIAN_VALIDATION_METRICS = [
   {
-    step: 1,
-    title: "Unduh Berkas APK dari GitHub Releases",
-    detail:
-      "Buka halaman GitHub Releases FED-MIND melalui tombol unduh, lalu pilih rilis terbaru untuk menyimpan berkas APK (~45 MB) pada perangkat Android 10 atau versi lebih baru.",
+    criterion: "Keterbacaan Ringkasan XAI",
+    score: "92%",
+    note: "Indikator SHAP & LIME mudah ditafsirkan dalam < 60 detik",
   },
   {
-    step: 2,
-    title: "Izinkan Instalasi Prototipe Riset",
-    detail:
-      "Buka berkas APK dari pengelola berkas dan aktifkan izin 'Instal aplikasi yang tidak dikenal' khusus untuk browser Anda selama proses pemasangan prototipe akademik.",
+    criterion: "Relevansi Indikator Non-Verbal",
+    score: "89%",
+    note: "Selaras dengan observasi afek wajah, kontak mata & prosodi klinis",
   },
   {
-    step: 3,
-    title: "Konfigurasi Izin Sensor Lokal",
-    detail:
-      "Berikan akses kamera depan dan mikrofon saat diminta. Seluruh sinyal audio-visual diekstraksi di memori lokal perangkat dan langsung dibuang setelah vektor fitur terbentuk.",
+    criterion: "Konsistensi Lintas Klien (Non-IID)",
+    score: "94%",
+    note: "Stabil pada variasi perangkat dan karakteristik demografi klien",
   },
-  {
-    step: 4,
-    title: "Mulai Skrining & Tinjau Penjelasan XAI",
-    detail:
-      "Jalankan sesi skrining singkat (2–3 menit) untuk melihat ringkasan kontribusi SHAP/LIME yang dapat didiskusikan bersama psikolog atau konselor pendamping.",
-  },
+];
+
+export const CLINICIAN_TEMPORAL_SESSIONS = [
+  { session: "Sesi #10", date: "12 Okt", score: 34, label: "Stabil" },
+  { session: "Sesi #11", date: "19 Okt", score: 41, label: "Stabil" },
+  { session: "Sesi #12", date: "26 Okt", score: 24, label: "Stabil" },
+  { session: "Sesi #13", date: "02 Nov", score: 54, label: "Pantau" },
+  { session: "Sesi #14", date: "09 Nov", score: 62, label: "Tinjau" },
 ];

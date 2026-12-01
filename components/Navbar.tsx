@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Download, Menu, X } from "lucide-react";
-import { NAV_ITEMS } from "@/lib/fedmind-data";
+import { GITHUB_RELEASES_URL, NAV_ITEMS } from "@/lib/fedmind-data";
 import { BrandLogo } from "./BrandLogo";
 
 export function Navbar() {
@@ -40,7 +40,7 @@ export function Navbar() {
       },
       {
         rootMargin: "-25% 0px -55% 0px",
-        threshold: [0.1, 0.35, 0.6],
+        threshold: [0.01, 0.1, 0.35, 0.6],
       }
     );
 
@@ -122,7 +122,9 @@ export function Navbar() {
 
           {/* Desktop CTA Button */}
           <a
-            href="#download-section"
+            href={GITHUB_RELEASES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden items-center gap-2 rounded-xl bg-[#0D9488] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-teal-700/20 transition-all hover:bg-[#0F766E] hover:shadow-md hover:shadow-teal-700/25 active:scale-[0.98] sm:inline-flex"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
@@ -177,7 +179,9 @@ export function Navbar() {
 
             <div className="mt-3 border-t border-slate-100 pt-3">
               <a
-                href="#download-section"
+                href={GITHUB_RELEASES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={closeMobileMenu}
                 className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#0D9488] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0F766E]"
               >

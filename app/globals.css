@@ -67,18 +67,14 @@ h4,
 
 /* Soft bottom dissolve so the hero dot matrix transitions seamlessly into the next section */
 .hero-grid-fade {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 68%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 68%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 68%,
+      transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 68%,
+      transparent 100%);
 }
 
 /* Accessible tab underline indicator (WCAG 1.4.1 & Forced Colors safe) */
@@ -203,6 +199,7 @@ dialog.fedmind-dialog[open]:not([data-closing])::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   dialog.fedmind-dialog,
   dialog.fedmind-dialog::backdrop,
   [popover].fedmind-popover {
@@ -222,11 +219,13 @@ dialog.fedmind-dialog[open]:not([data-closing])::backdrop {
 
 /* Subtle pulsing ring for edge node indicator (opt-in motion only) */
 @keyframes pulse-soft {
+
   0%,
   100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.55;
     transform: scale(1.18);
@@ -248,9 +247,11 @@ dialog.fedmind-dialog[open]:not([data-closing])::backdrop {
   0% {
     background-position: 118% 50%, 100% 50%;
   }
+
   45% {
     background-position: -18% 50%, 55% 50%;
   }
+
   100% {
     background-position: -18% 50%, 0% 50%;
   }
@@ -258,16 +259,13 @@ dialog.fedmind-dialog[open]:not([data-closing])::backdrop {
 
 .hero-gradient-text {
   background-image:
-    linear-gradient(
-      108deg,
+    linear-gradient(108deg,
       transparent 38%,
       rgb(56 189 248 / 0.34) 47%,
       rgb(45 212 191 / 0.36) 51%,
       rgb(56 189 248 / 0.28) 55%,
-      transparent 62%
-    ),
-    linear-gradient(
-      90deg,
+      transparent 62%),
+    linear-gradient(90deg,
       #0f766e 0%,
       #0d9488 12.5%,
       #0284c7 25%,
@@ -276,8 +274,7 @@ dialog.fedmind-dialog[open]:not([data-closing])::backdrop {
       #0891b2 62.5%,
       #0f766e 75%,
       #0d9488 87.5%,
-      #0284c7 100%
-    );
+      #0284c7 100%);
   background-size: 250% 100%, 400% 100%;
   background-position: -18% 50%, 0% 50%;
   background-repeat: no-repeat;
@@ -300,6 +297,55 @@ dialog.fedmind-dialog[open]:not([data-closing])::backdrop {
 
 @media (forced-colors: active) {
   .hero-gradient-text {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    color: CanvasText;
+  }
+}
+
+/* Monumental editorial display wordmark for the footer */
+.footer-wordmark-stage {
+  container-type: inline-size;
+}
+
+.footer-wordmark-display {
+  font-size: clamp(3.35rem, 18.2vw, 14.25rem);
+  font-size: 19.2cqw;
+}
+
+.footer-wordmark-text {
+  background-image: linear-gradient(180deg,
+      #0f172a 0%,
+      #0f293b 36%,
+      #0f766e 76%,
+      #0d9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.footer-wordmark-hyphen {
+  background-image: linear-gradient(180deg,
+      #0d9488 0%,
+      #0284c7 65%,
+      #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.footer-wordmark-text::selection,
+.footer-wordmark-hyphen::selection {
+  -webkit-text-fill-color: #0f766e;
+  background-color: rgb(204 251 241 / 0.85);
+}
+
+@media (forced-colors: active) {
+
+  .footer-wordmark-text,
+  .footer-wordmark-hyphen {
     background-image: none;
     -webkit-text-fill-color: currentColor;
     color: CanvasText;
