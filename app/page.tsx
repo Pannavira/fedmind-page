@@ -1,3 +1,4 @@
+import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
@@ -16,6 +17,7 @@ export default function HomePage() {
           <PillarsSection />
           <RoadmapSection />
         </main>
+        <Footer />
       </div>
     </MotionProvider>
   );
