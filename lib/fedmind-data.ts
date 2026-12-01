@@ -175,11 +175,15 @@ export const INNOVATIONS_LIST = [
 export interface PillarItem {
   id: string;
   number: string;
+  shortLabel: string;
   title: string;
   subtitle: string;
   description: string;
+  image: string;
+  imageAlt: string;
+  caption: string;
   highlights: string[];
-  tags: string[];
+  takeaway: string;
   accent: "teal" | "sky" | "indigo";
 }
 
@@ -187,51 +191,64 @@ export const PILLARS: PillarItem[] = [
   {
     id: "multimodal",
     number: "01",
-    title: "Multimodal Deep Learning",
-    subtitle: "Fusi Lintas-Modalitas Verbal & Non-Verbal",
+    shortLabel: "Lebih Utuh",
+    title: "Memahami Anda Lebih Utuh",
+    subtitle: "Dari cerita, nada suara, hingga ekspresi wajah",
     description:
-      "Mengorkestrasi fusi lintas-modalitas (Late & Cross-Attention Fusion) untuk menangkap sinyal depresi yang saling melengkapi dari tiga kanal utama secara simultan.",
+      "Seperti orang terdekat yang mendengarkan dengan sungguh-sungguh, FED-MIND tidak hanya membaca kata-kata, tetapi juga memperhatikan nada suara dan raut wajah Anda secara bersamaan.",
+    image: "/images/pillars/pillar-understand.jpg",
+    imageAlt:
+      "Ilustrasi seseorang berbicara santai dengan ponsel sementara simbol cerita, gelombang suara, dan senyum wajah terhubung secara harmonis",
+    caption:
+      "Cerita, nada suara, dan ekspresi wajah dipahami bersama sebagai satu gambaran utuh.",
     highlights: [
-      "Teks: Ekstraksi konteks semantik & afek menggunakan arsitektur BERT/NLP ringan.",
-      "Audio: Denoising adaptif, ekstraksi MFCC, kontur pitch, dan spektrogram prosodi.",
-      "Visual: Deteksi wajah, pemetaan landmark, dinamika ekspresi, dan estimasi eye gaze.",
+      "Menangkap perasaan dari cerita yang Anda sampaikan.",
+      "Mendeteksi perubahan nada, tempo, dan jeda saat berbicara.",
+      "Membaca ekspresi wajah secara alami, tidak hanya kuesioner.",
     ],
-    tags: [
-      "Late & Cross-Attention Fusion",
-      "BERT / NLP",
-      "MFCC & Pitch",
-      "Landmark & Eye Gaze",
-    ],
+    takeaway: "Lebih peka dibanding sekadar mengisi daftar pertanyaan biasa.",
     accent: "teal",
   },
   {
     id: "federated",
     number: "02",
-    title: "Federated Learning (FedAvg)",
-    subtitle: "Kolaborasi Model Tanpa Sentralisasi Data",
+    shortLabel: "Tetap Privat",
+    title: "Privasi Aman di Ponsel Anda",
+    subtitle: "Cerita dan rekaman pribadi tidak pernah keluar",
     description:
-      "Pelatihan model kolaboratif terdistribusi langsung pada perangkat mobile/edge yang dirancang tangguh terhadap heterogenitas data non-IID tanpa pernah mengunggah data mentah.",
+      "Seluruh suara, video, dan tulisan diolah langsung di dalam ponsel Anda. Aplikasi tetap bisa belajar menjadi lebih akurat tanpa pernah mengumpulkan atau menyimpan data pribadi Anda di server luar.",
+    image: "/images/pillars/pillar-privacy.jpg",
+    imageAlt:
+      "Ilustrasi ponsel yang terlindungi kubah privasi dan gembok, menjaga pesan, suara, serta ekspresi tetap aman di dalam perangkat",
+    caption:
+      "Rekaman suara, video, dan teks tetap terkunci di ponsel tanpa pernah diunggah keluar.",
     highlights: [
-      "Eksekusi pelatihan lokal on-device sehingga rekaman audio, video, dan teks tetap privat.",
-      "Agregasi bobot model global menggunakan Federated Averaging (FedAvg) yang hemat bandwidth.",
-      "Dirancang untuk ketangguhan distribusi klien non-IID pada populasi pengguna nyata.",
+      "Seluruh rekaman suara, video, dan teks diproses langsung di ponsel.",
+      "Tidak ada berkas pribadi yang dikirim atau disimpan di server luar.",
+      "Tetap akurat untuk beragam pengguna tanpa membuka rahasia pribadi.",
     ],
-    tags: ["FedAvg", "Non-IID Robust", "Mobile Edge AI", "Zero Raw Upload"],
+    takeaway: "Cerita dan data pribadi Anda sepenuhnya tetap milik Anda.",
     accent: "sky",
   },
   {
     id: "xai",
     number: "03",
-    title: "Clinical Explainable AI (XAI)",
-    subtitle: "Penjelasan Fitur Tervalidasi Psikolog",
+    shortLabel: "Mudah Dibaca",
+    title: "Hasil Jelas & Mudah Dibaca",
+    subtitle: "Lengkap dengan alasan, bukan sekadar skor",
     description:
-      "Mengintegrasikan SHAP dan LIME yang diperkaya analisis temporal untuk menyajikan penjelasan fitur klinis yang konsisten, mudah dibaca, dan tervalidasi oleh mitra psikolog.",
+      "Alih-alih menampilkan angka yang membingungkan, setiap hasil disertai penjelasan sederhana tentang tanda apa saja yang memengaruhinya, mudah dipahami sendiri maupun saat berdiskusi dengan psikolog.",
+    image: "/images/pillars/pillar-clarity.jpg",
+    imageAlt:
+      "Ilustrasi pengguna dan psikolog berdiskusi santai sambil melihat kartu ringkasan visual dengan tiga bilah indikator sederhana dan ikon lampu ide",
+    caption:
+      "Ringkasan visual sederhana yang disusun bersama psikolog agar nyaman dibahas saat konsultasi.",
     highlights: [
-      "Atribusi kontribusi tiap modalitas (SHAP) dan penjelasan lokal berbasis segmen (LIME).",
-      "Analisis temporal untuk memantau perubahan indikator lintas sesi skrining.",
-      "Dirancang dan diuji keterbacaannya bersama praktisi psikologi klinis.",
+      "Menjelaskan alasan di balik hasil dengan bahasa sehari-hari.",
+      "Membantu melihat perubahan suasana hati dari waktu ke waktu.",
+      "Dirancang bersama psikolog agar berguna saat sesi konsultasi.",
     ],
-    tags: ["SHAP", "LIME", "Analisis Temporal", "Validasi Psikolog"],
+    takeaway: "Transparan bagi Anda, dan siap menjadi bahan diskusi bersama psikolog.",
     accent: "indigo",
   },
 ];

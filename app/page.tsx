@@ -1,6 +1,7 @@
 import { HeroSection } from "@/components/HeroSection";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
+import { PillarsSection } from "@/components/PillarsSection";
 import { ProblemSolutionSection } from "@/components/ProblemSolutionSection";
 
 export default function HomePage() {
@@ -11,6 +12,7 @@ export default function HomePage() {
         <main id="main-content" className="flex-1">
           <HeroSection />
           <ProblemSolutionSection />
+          <PillarsSection />
         </main>
       </div>
     </MotionProvider>
