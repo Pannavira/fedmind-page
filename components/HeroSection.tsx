@@ -57,7 +57,7 @@ export function HeroSection() {
               className="mt-6 font-display text-3xl font-extrabold leading-[1.14] tracking-tight text-[#0F172A] sm:text-4xl lg:text-[3.15rem]"
             >
               Deteksi Dini Depresi yang{" "}
-              <span className="bg-gradient-to-r from-teal-700 via-teal-600 to-sky-600 bg-clip-text text-transparent">
+              <span className="hero-gradient-text">
                 Objektif, Privat,
               </span>{" "}
               dan Terukur Secara Klinis
