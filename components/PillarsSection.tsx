@@ -1,12 +1,19 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
   type KeyboardEvent,
 } from "react";
 import Image from "next/image";
+import { useLenis } from "lenis/react";
+import {
+  AmbientRadialGlow,
+  scrollPageTo,
+  type AmbientGlowTone,
+} from "./MotionProvider";
 import {
   ArrowDown,
   ArrowRight,
@@ -35,8 +42,6 @@ import {
 import { PILLARS, type PillarItem } from "@/lib/fedmind-data";
 
 interface AccentStyle {
-  ambientPrimary: string;
-  ambientSecondary: string;
   progressBar: string;
   tabActiveRing: string;
   tabIconActive: string;
@@ -52,10 +57,14 @@ interface AccentStyle {
   mobilePillActive: string;
 }
 
+const SECONDARY_GLOW_TONE: Record<AmbientGlowTone, AmbientGlowTone> = {
+  teal: "sky",
+  sky: "teal",
+  indigo: "sky",
+};
+
 const ACCENT_STYLES: Record<PillarItem["accent"], AccentStyle> = {
   teal: {
-    ambientPrimary: "bg-teal-200/30",
-    ambientSecondary: "bg-sky-200/20",
     progressBar: "bg-[#0D9488]",
     tabActiveRing:
       "border-teal-500/65 shadow-[0_8px_24px_-12px_rgba(13,148,136,0.22)] ring-1 ring-teal-500/15",
@@ -72,8 +81,6 @@ const ACCENT_STYLES: Record<PillarItem["accent"], AccentStyle> = {
     mobilePillActive: "bg-[#0D9488] text-white shadow-xs",
   },
   sky: {
-    ambientPrimary: "bg-sky-200/35",
-    ambientSecondary: "bg-teal-200/20",
     progressBar: "bg-sky-600",
     tabActiveRing:
       "border-sky-500/65 shadow-[0_8px_24px_-12px_rgba(2,132,199,0.22)] ring-1 ring-sky-500/15",
@@ -90,8 +97,6 @@ const ACCENT_STYLES: Record<PillarItem["accent"], AccentStyle> = {
     mobilePillActive: "bg-sky-600 text-white shadow-xs",
   },
   indigo: {
-    ambientPrimary: "bg-indigo-200/30",
-    ambientSecondary: "bg-sky-200/20",
     progressBar: "bg-indigo-600",
     tabActiveRing:
       "border-indigo-500/65 shadow-[0_8px_24px_-12px_rgba(79,70,229,0.22)] ring-1 ring-indigo-500/15",
@@ -372,14 +377,15 @@ function PillarSignalStrip({
           </div>
           <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
             <motion.div
-              initial={prefersReducedMotion ? false : { width: "0%" }}
-              animate={{ width: bar.pct }}
+              initial={prefersReducedMotion ? false : { scaleX: 0 }}
+              animate={{ scaleX: 1 }}
               transition={{
                 duration: prefersReducedMotion ? 0.01 : 0.52,
                 delay: prefersReducedMotion ? 0 : idx * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`h-full rounded-full ${bar.barClass}`}
+              style={{ width: bar.pct }}
+              className={`h-full origin-left rounded-full ${bar.barClass}`}
             />
           </div>
         </div>
@@ -635,6 +641,7 @@ function StackedPillarsView({
 }) {
   const [activeMobileIdx, setActiveMobileIdx] = useState(0);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const lenis = useLenis();
 
   useEffect(() => {
     const elements = cardRefs.current.filter(
@@ -674,10 +681,7 @@ function StackedPillarsView({
 
     const navOffset = window.innerWidth >= 640 ? 136 : 124;
     const y = target.getBoundingClientRect().top + window.scrollY - navOffset;
-    window.scrollTo({
-      top: y,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
+    scrollPageTo(lenis, y, { immediate: prefersReducedMotion });
   };
 
   return (
@@ -817,6 +821,7 @@ function DesktopScrollPillars() {
     targetProgress: number;
     expiresAt: number;
   } | null>(null);
+  const lenis = useLenis();
 
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -826,9 +831,9 @@ function DesktopScrollPillars() {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 190,
-    damping: 30,
-    mass: 0.24,
+    stiffness: 280,
+    damping: 34,
+    mass: 0.18,
   });
 
   const overallProgress = useTransform(smoothProgress, [0, 0.98], [0, 1]);
@@ -872,35 +877,39 @@ function DesktopScrollPillars() {
 
   useMotionValueEvent(smoothProgress, "change", syncIndexFromProgress);
 
-  const jumpToPillar = (index: number, focusButton = false) => {
-    const clamped = Math.max(0, Math.min(PILLARS.length - 1, index));
-    const targetProgress = JUMP_TARGETS[clamped] ?? 0.06;
+  const jumpToPillar = useCallback(
+    (index: number, focusButton = false) => {
+      const clamped = Math.max(0, Math.min(PILLARS.length - 1, index));
+      const targetProgress = JUMP_TARGETS[clamped] ?? 0.06;
 
-    programmaticLockRef.current = {
-      targetProgress,
-      expiresAt: performance.now() + 750,
-    };
-    setActiveIndex(clamped);
+      programmaticLockRef.current = {
+        targetProgress,
+        expiresAt: performance.now() + 750,
+      };
+      setActiveIndex(clamped);
 
-    if (focusButton) {
-      tabRefs.current[clamped]?.focus();
-    }
+      if (focusButton) {
+        tabRefs.current[clamped]?.focus();
+      }
 
-    const runway = runwayRef.current;
-    if (!runway || typeof window === "undefined") return;
+      const runway = runwayRef.current;
+      if (!runway || typeof window === "undefined") return;
 
-    const stickyTop = 72;
-    const rect = runway.getBoundingClientRect();
-    const runwayTop = rect.top + window.scrollY;
-    const startY = runwayTop - stickyTop;
-    const endY = runwayTop + runway.offsetHeight - window.innerHeight;
-    const travel = Math.max(1, endY - startY);
+      const stickyTop = 72;
+      const rect = runway.getBoundingClientRect();
+      const runwayTop = rect.top + window.scrollY;
+      const startY = runwayTop - stickyTop;
+      const endY = runwayTop + runway.offsetHeight - window.innerHeight;
+      const travel = Math.max(1, endY - startY);
 
-    window.scrollTo({
-      top: startY + travel * targetProgress,
-      behavior: "smooth",
-    });
-  };
+      scrollPageTo(lenis, startY + travel * targetProgress, {
+        onComplete: () => {
+          programmaticLockRef.current = null;
+        },
+      });
+    },
+    [lenis]
+  );
 
   const handleSegmentKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
@@ -922,13 +931,12 @@ function DesktopScrollPillars() {
   };
 
   const activePillar = PILLARS[activeIndex] ?? PILLARS[0];
-  const activeStyle = ACCENT_STYLES[activePillar.accent];
   const activeMeta =
     PILLAR_STAGE_META[activePillar.id] ?? PILLAR_STAGE_META.multimodal;
 
   return (
     <div ref={runwayRef} className="relative h-[280svh] min-h-[1880px]">
-      <div className="sticky top-[72px] flex h-[calc(100svh-72px)] min-h-[600px] flex-col overflow-hidden">
+      <div className="sticky top-[72px] flex h-[calc(100svh-72px)] min-h-[600px] flex-col overflow-hidden [contain:layout_style]">
         {/* Whisper-soft feathered clinical dot matrix */}
         <div
           aria-hidden="true"
@@ -941,14 +949,14 @@ function DesktopScrollPillars() {
           }}
         />
 
-        {/* Dual calm ambient washes shifting cleanly per active pillar */}
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute top-1/2 -left-24 h-96 w-96 -translate-y-1/2 rounded-full blur-3xl transition-colors duration-700 ${activeStyle.ambientPrimary}`}
+        {/* Dual calm ambient washes crossfading cleanly per active pillar */}
+        <AmbientRadialGlow
+          activeTone={activePillar.accent}
+          className="top-1/2 -left-36 h-[30rem] w-[30rem] -translate-y-1/2"
         />
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute -right-24 bottom-8 h-80 w-80 rounded-full blur-3xl transition-colors duration-700 ${activeStyle.ambientSecondary}`}
+        <AmbientRadialGlow
+          activeTone={SECONDARY_GLOW_TONE[activePillar.accent]}
+          className="-right-32 -bottom-4 h-[26rem] w-[26rem]"
         />
 
         <div className="relative mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-8 py-5 xl:py-6">

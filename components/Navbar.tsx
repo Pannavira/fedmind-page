@@ -12,12 +12,23 @@ export function Navbar() {
   const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 14);
+    let frameId: number | null = null;
+    const syncScrolled = () => {
+      frameId = null;
+      const next = window.scrollY > 14;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
-    onScroll();
+    const onScroll = () => {
+      if (frameId === null) {
+        frameId = window.requestAnimationFrame(syncScrolled);
+      }
+    };
+    syncScrolled();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+    };
   }, []);
 
   useEffect(() => {
@@ -75,7 +86,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-all duration-200 ${
+      className={`sticky top-0 z-40 w-full transition-[background-color,border-color,box-shadow] duration-200 ${
         scrolled
           ? "bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_-10px_rgba(15,23,42,0.12)]"
           : "bg-[#F8FAFC]/85 backdrop-blur-sm border-b border-transparent"

@@ -34,6 +34,12 @@ import {
   INNOVATIONS_LIST,
   LIMITATIONS_LIST,
 } from "@/lib/fedmind-data";
+import { useLenis } from "lenis/react";
+import {
+  AmbientRadialGlow,
+  scrollPageTo,
+  type AmbientGlowTone,
+} from "./MotionProvider";
 
 const CONTEXT_METRICS = [
   {
@@ -131,26 +137,30 @@ const ACCORDION_RANGES: [number, number][] = [
 // 0.51–0.68: Flow 4a — Accordion Row 01 (Sumber Indikator Klinis)
 // 0.68–0.84: Flow 4b — Accordion Row 02 (Arsitektur Privasi Data)
 // 0.84–1.00: Flow 4c — Accordion Row 03 (Hasil Prediksi Model)
-const STAGES = [
-  { code: "01", label: "Masalah & Solusi", ambientGlow: "bg-teal-200/20" },
-  { code: "02", label: "Latar Belakang", ambientGlow: "bg-teal-200/20" },
-  { code: "03", label: "Skala Masalah", ambientGlow: "bg-sky-200/25" },
-  {
-    code: "04",
-    label: "Dimensi 01 · Indikator Klinis",
-    ambientGlow: "bg-teal-200/25",
-  },
-  {
-    code: "05",
-    label: "Dimensi 02 · Privasi Data",
-    ambientGlow: "bg-sky-200/25",
-  },
-  {
-    code: "06",
-    label: "Dimensi 03 · Hasil Prediksi",
-    ambientGlow: "bg-indigo-200/20",
-  },
-] as const;
+const STAGES: readonly {
+  code: string;
+  label: string;
+  ambientTone: AmbientGlowTone;
+}[] = [
+    { code: "01", label: "Masalah & Solusi", ambientTone: "teal" },
+    { code: "02", label: "Latar Belakang", ambientTone: "teal" },
+    { code: "03", label: "Skala Masalah", ambientTone: "sky" },
+    {
+      code: "04",
+      label: "Dimensi 01 · Indikator Klinis",
+      ambientTone: "teal",
+    },
+    {
+      code: "05",
+      label: "Dimensi 02 · Privasi Data",
+      ambientTone: "sky",
+    },
+    {
+      code: "06",
+      label: "Dimensi 03 · Hasil Prediksi",
+      ambientTone: "indigo",
+    },
+  ];
 
 /** Minimalist hairline emblem symbolizing bridging AI signals to clinical practice */
 function ClinicalAiBridgeMark({ className = "" }: { className?: string }) {
@@ -380,9 +390,8 @@ function AccordionRowProgress({
   return (
     <span
       aria-hidden="true"
-      className={`pointer-events-none absolute top-2.5 bottom-2.5 left-0 w-[3px] overflow-hidden rounded-full bg-slate-200/80 transition-opacity duration-300 ${
-        isOpen ? "opacity-100" : "opacity-0"
-      }`}
+      className={`pointer-events-none absolute top-2.5 bottom-2.5 left-0 w-[3px] overflow-hidden rounded-full bg-slate-200/80 transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0"
+        }`}
     >
       <motion.span
         style={{ scaleY }}
@@ -524,9 +533,8 @@ function ComparisonAccordion({
       {/* Column Labels (Desktop) */}
       <div
         aria-hidden="true"
-        className={`hidden grid-cols-12 items-center gap-6 px-4 text-xs font-bold tracking-[0.12em] uppercase lg:grid ${
-          compact ? "pb-2.5" : "pb-3.5"
-        }`}
+        className={`hidden grid-cols-12 items-center gap-6 px-4 text-xs font-bold tracking-[0.12em] uppercase lg:grid ${compact ? "pb-2.5" : "pb-3.5"
+          }`}
       >
         <div className="col-span-4 text-[#0F172A]">Dimensi Klinis</div>
         <div className="col-span-4 text-rose-700">
@@ -552,9 +560,8 @@ function ComparisonAccordion({
               key={row.dimension}
               onPointerEnter={(event) => handleRowPointerEnter(event, idx)}
               onPointerLeave={handleRowPointerLeave}
-              className={`relative transition-colors duration-300 ${
-                isOpen ? "bg-white/95" : "hover:bg-slate-50/70"
-              }`}
+              className={`relative transition-colors duration-300 ${isOpen ? "bg-white/95" : "hover:bg-slate-50/70"
+                }`}
             >
               {isScrollDriven && scrollProgress && (
                 <AccordionRowProgress
@@ -570,42 +577,38 @@ function ComparisonAccordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => handleRowClick(idx, isOpen)}
-                className={`group grid w-full grid-cols-12 items-center px-3 text-left sm:px-4 lg:gap-6 ${
-                  compact
-                    ? "gap-y-1.5 py-3.5 sm:py-4"
-                    : "gap-y-2.5 py-5 sm:py-6"
-                }`}
+                className={`group grid w-full grid-cols-12 items-center px-3 text-left sm:px-4 lg:gap-6 ${compact
+                  ? "gap-y-1.5 py-3.5 sm:py-4"
+                  : "gap-y-2.5 py-5 sm:py-6"
+                  }`}
               >
                 {/* Dimension Icon, Index & Name */}
                 <div className="col-span-10 flex items-center gap-2.5 sm:gap-3 lg:col-span-4">
                   <span
                     aria-hidden="true"
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors duration-300 sm:h-8 sm:w-8 ${
-                      isOpen
-                        ? highlight.iconActive
-                        : isCompleted
-                          ? "bg-teal-50/60 text-teal-700/80 ring-1 ring-teal-200/60"
-                          : "bg-slate-100/90 text-slate-500 group-hover:text-slate-700"
-                    }`}
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors duration-300 sm:h-8 sm:w-8 ${isOpen
+                      ? highlight.iconActive
+                      : isCompleted
+                        ? "bg-teal-50/60 text-teal-700/80 ring-1 ring-teal-200/60"
+                        : "bg-slate-100/90 text-slate-500 group-hover:text-slate-700"
+                      }`}
                   >
                     <RowIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </span>
                   <div className="flex min-w-0 items-baseline gap-2">
                     <span
-                      className={`font-mono text-xs font-bold tabular-nums transition-colors duration-300 ${
-                        isOpen
-                          ? "text-[#0D9488]"
-                          : isCompleted
-                            ? "text-teal-600/75"
-                            : "text-slate-400 group-hover:text-slate-600"
-                      }`}
+                      className={`font-mono text-xs font-bold tabular-nums transition-colors duration-300 ${isOpen
+                        ? "text-[#0D9488]"
+                        : isCompleted
+                          ? "text-teal-600/75"
+                          : "text-slate-400 group-hover:text-slate-600"
+                        }`}
                     >
                       0{idx + 1}
                     </span>
                     <span
-                      className={`font-display font-bold text-[#0F172A] ${
-                        compact ? "text-base sm:text-lg" : "text-lg sm:text-xl"
-                      }`}
+                      className={`font-display font-bold text-[#0F172A] ${compact ? "text-base sm:text-lg" : "text-lg sm:text-xl"
+                        }`}
                     >
                       {row.dimension}
                     </span>
@@ -616,16 +619,14 @@ function ComparisonAccordion({
                 <div className="col-span-2 flex justify-end lg:hidden">
                   <span
                     aria-hidden="true"
-                    className={`flex h-7 w-7 items-center justify-center rounded-full border transition-colors duration-300 sm:h-8 sm:w-8 ${
-                      isOpen
-                        ? "border-teal-200 bg-teal-50 text-[#0D9488]"
-                        : "border-slate-200 bg-white text-slate-500 group-hover:border-slate-300"
-                    }`}
+                    className={`flex h-7 w-7 items-center justify-center rounded-full border transition-colors duration-300 sm:h-8 sm:w-8 ${isOpen
+                      ? "border-teal-200 bg-teal-50 text-[#0D9488]"
+                      : "border-slate-200 bg-white text-slate-500 group-hover:border-slate-300"
+                      }`}
                   >
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </span>
                 </div>
@@ -633,11 +634,10 @@ function ComparisonAccordion({
                 {/* Legacy Challenge Title */}
                 <div className="col-span-12 pl-9 sm:pl-11 lg:col-span-4 lg:pl-0">
                   <span
-                    className={`inline-flex items-baseline gap-2 leading-snug text-slate-600 ${
-                      compact
-                        ? "text-xs sm:text-sm lg:text-[15px]"
-                        : "text-base sm:text-lg"
-                    }`}
+                    className={`inline-flex items-baseline gap-2 leading-snug text-slate-600 ${compact
+                      ? "text-xs sm:text-sm lg:text-[15px]"
+                      : "text-base sm:text-lg"
+                      }`}
                   >
                     <span
                       aria-hidden="true"
@@ -650,11 +650,10 @@ function ComparisonAccordion({
                 {/* FED-MIND Solution Title + Desktop Chevron */}
                 <div className="col-span-12 flex items-center justify-between gap-4 pl-9 sm:pl-11 lg:col-span-4 lg:pl-0">
                   <span
-                    className={`inline-flex items-baseline gap-2 font-semibold leading-snug text-[#0F172A] ${
-                      compact
-                        ? "text-xs sm:text-sm lg:text-[15px]"
-                        : "text-base sm:text-lg"
-                    }`}
+                    className={`inline-flex items-baseline gap-2 font-semibold leading-snug text-[#0F172A] ${compact
+                      ? "text-xs sm:text-sm lg:text-[15px]"
+                      : "text-base sm:text-lg"
+                      }`}
                   >
                     <span
                       aria-hidden="true"
@@ -665,16 +664,14 @@ function ComparisonAccordion({
 
                   <span
                     aria-hidden="true"
-                    className={`hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 lg:flex ${
-                      isOpen
-                        ? "border-teal-200 bg-teal-50 text-[#0D9488]"
-                        : "border-slate-200/90 bg-white text-slate-400 group-hover:border-slate-300 group-hover:text-slate-700"
-                    }`}
+                    className={`hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 lg:flex ${isOpen
+                      ? "border-teal-200 bg-teal-50 text-[#0D9488]"
+                      : "border-slate-200/90 bg-white text-slate-400 group-hover:border-slate-300 group-hover:text-slate-700"
+                      }`}
                   >
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </span>
                 </div>
@@ -686,47 +683,42 @@ function ComparisonAccordion({
                 role="region"
                 aria-labelledby={triggerId}
                 aria-hidden={!isOpen}
-                className={`grid transition-[grid-template-rows] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  prefersReducedMotion
-                    ? "duration-0"
-                    : isOpen
-                      ? isScrollDriven
-                        ? "delay-100 duration-500"
-                        : "duration-400"
+                className={`grid transition-[grid-template-rows] ease-[cubic-bezier(0.22,1,0.36,1)] ${prefersReducedMotion
+                  ? "duration-0"
+                  : isOpen
+                    ? isScrollDriven
+                      ? "delay-100 duration-500"
                       : "duration-400"
-                } ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                    : "duration-400"
+                  } ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
               >
                 <div className="min-h-0 overflow-hidden">
                   <div
-                    className={`grid px-3 transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-4 lg:grid-cols-12 lg:gap-6 ${
-                      prefersReducedMotion
-                        ? "duration-0"
-                        : isOpen
-                          ? isScrollDriven
-                            ? "delay-150 duration-400"
-                            : "delay-75 duration-300"
-                          : "duration-200"
-                    } ${
-                      isOpen
+                    className={`grid px-3 transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-4 lg:grid-cols-12 lg:gap-6 ${prefersReducedMotion
+                      ? "duration-0"
+                      : isOpen
+                        ? isScrollDriven
+                          ? "delay-150 duration-400"
+                          : "delay-75 duration-300"
+                        : "duration-200"
+                      } ${isOpen
                         ? "translate-y-0 opacity-100"
                         : "pointer-events-none -translate-y-1.5 opacity-0"
-                    } ${compact ? "gap-4 pt-0.5 pb-5 lg:pb-6" : "gap-6 pt-1 pb-8"}`}
+                      } ${compact ? "gap-4 pt-0.5 pb-5 lg:pb-6" : "gap-6 pt-1 pb-8"}`}
                   >
                     {/* Dimension Key Spec Anchor + Minimalist Micro-Symbol */}
                     <div className="pl-9 sm:pl-11 lg:col-span-4">
                       <p
-                        className={`font-display font-extrabold tracking-tight tabular-nums ${
-                          compact
-                            ? "text-lg sm:text-xl lg:text-2xl"
-                            : "text-xl sm:text-2xl"
-                        } ${highlight.accent}`}
+                        className={`font-display font-extrabold tracking-tight tabular-nums ${compact
+                          ? "text-lg sm:text-xl lg:text-2xl"
+                          : "text-xl sm:text-2xl"
+                          } ${highlight.accent}`}
                       >
                         {highlight.value}
                       </p>
                       <p
-                        className={`mt-1 max-w-xs leading-relaxed text-slate-500 ${
-                          compact ? "text-xs sm:text-sm" : "text-sm sm:text-base"
-                        }`}
+                        className={`mt-1 max-w-xs leading-relaxed text-slate-500 ${compact ? "text-xs sm:text-sm" : "text-sm sm:text-base"
+                          }`}
                       >
                         {highlight.label}
                       </p>
@@ -739,20 +731,18 @@ function ComparisonAccordion({
                         Tantangan Terdahulu
                       </p>
                       <p
-                        className={`mt-1 leading-relaxed text-slate-600 lg:mt-0 ${
-                          compact
-                            ? "text-xs sm:text-sm lg:text-[15px]"
-                            : "text-base sm:text-lg"
-                        }`}
+                        className={`mt-1 leading-relaxed text-slate-600 lg:mt-0 ${compact
+                          ? "text-xs sm:text-sm lg:text-[15px]"
+                          : "text-base sm:text-lg"
+                          }`}
                       >
                         {limitation?.description}
                       </p>
                       <p
-                        className={`leading-relaxed text-slate-500 ${
-                          compact
-                            ? "mt-2 text-xs lg:text-[13px]"
-                            : "mt-3 text-sm sm:text-base"
-                        }`}
+                        className={`leading-relaxed text-slate-500 ${compact
+                          ? "mt-2 text-xs lg:text-[13px]"
+                          : "mt-3 text-sm sm:text-base"
+                          }`}
                       >
                         <span className="font-medium text-slate-700">
                           Karakteristik:
@@ -767,20 +757,18 @@ function ComparisonAccordion({
                         Solusi FED-MIND
                       </p>
                       <p
-                        className={`mt-1 leading-relaxed text-[#0F172A] lg:mt-0 ${
-                          compact
-                            ? "text-xs sm:text-sm lg:text-[15px]"
-                            : "text-base sm:text-lg"
-                        }`}
+                        className={`mt-1 leading-relaxed text-[#0F172A] lg:mt-0 ${compact
+                          ? "text-xs sm:text-sm lg:text-[15px]"
+                          : "text-base sm:text-lg"
+                          }`}
                       >
                         {innovation?.description}
                       </p>
                       <p
-                        className={`leading-relaxed text-teal-900/80 ${
-                          compact
-                            ? "mt-2 text-xs lg:text-[13px]"
-                            : "mt-3 text-sm sm:text-base"
-                        }`}
+                        className={`leading-relaxed text-teal-900/80 ${compact
+                          ? "mt-2 text-xs lg:text-[13px]"
+                          : "mt-3 text-sm sm:text-base"
+                          }`}
                       >
                         <span className="font-semibold text-teal-800">
                           Pendekatan:
@@ -798,18 +786,16 @@ function ComparisonAccordion({
 
       {/* Two-Column Synthesis Footer: Operational Impact vs Research Novelty */}
       <div
-        className={`grid gap-4 lg:grid-cols-12 lg:items-center lg:gap-8 ${
-          compact ? "mt-4 hidden sm:grid" : "mt-8"
-        }`}
+        className={`grid gap-4 lg:grid-cols-12 lg:items-center lg:gap-8 ${compact ? "mt-4 hidden sm:grid" : "mt-8"
+          }`}
       >
         <div className="lg:col-span-5">
           <p className="font-mono text-[10.5px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
             Dampak Operasional Pendekatan Lama
           </p>
           <p
-            className={`mt-1 leading-relaxed text-slate-600 ${
-              compact ? "text-xs lg:text-[13px]" : "text-sm"
-            }`}
+            className={`mt-1 leading-relaxed text-slate-600 ${compact ? "text-xs lg:text-[13px]" : "text-sm"
+              }`}
           >
             Rendahnya kepercayaan klinisi dan keterbatasan kepatuhan regulasi
             privasi membatasi penerapan sistem AI di layanan konseling nyata.
@@ -822,9 +808,8 @@ function ComparisonAccordion({
               Kebaruan Riset FED-MIND
             </p>
             <p
-              className={`mt-1 leading-relaxed text-[#0F172A] ${
-                compact ? "text-xs lg:text-[13px]" : "text-sm"
-              }`}
+              className={`mt-1 leading-relaxed text-[#0F172A] ${compact ? "text-xs lg:text-[13px]" : "text-sm"
+                }`}
             >
               Integrasi XAI klinis yang konsisten lintas klien federated non-IID
               langsung di lingkungan mobile/edge.
@@ -962,6 +947,7 @@ function ReducedMotionProblemSolution() {
 function ScrollProblemSolution() {
   const runwayRef = useRef<HTMLDivElement>(null);
   const [activeStage, setActiveStage] = useState(0);
+  const lenis = useLenis();
 
   const { scrollYProgress } = useScroll({
     target: runwayRef,
@@ -969,9 +955,9 @@ function ScrollProblemSolution() {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 32,
-    mass: 0.25,
+    stiffness: 280,
+    damping: 34,
+    mass: 0.18,
   });
 
   // Flow 1: Monumental centered headline glides upward and scales down to dock at the top
@@ -1072,10 +1058,7 @@ function ScrollProblemSolution() {
     const travel = Math.max(1, endY - startY);
     const targets = [0, 0.23, 0.44, 0.6, 0.76, 0.94] as const;
 
-    window.scrollTo({
-      top: startY + travel * (targets[clamped] ?? 0),
-      behavior: "smooth",
-    });
+    scrollPageTo(lenis, startY + travel * (targets[clamped] ?? 0));
   };
 
   const currentStage = STAGES[activeStage] ?? STAGES[0];
@@ -1083,16 +1066,7 @@ function ScrollProblemSolution() {
     0,
     Math.min(COMPARISON_DIMENSIONS.length - 1, activeStage - 3)
   );
-  const scrollHint =
-    activeStage === 0
-      ? "Scroll untuk konteks"
-      : activeStage === 1
-        ? "Scroll untuk angka kunci"
-        : activeStage === 2
-          ? "Scroll untuk lihat perbandingan"
-          : activeStage === 3
-            ? "Scroll untuk dimensi 02 / 03"
-            : "Scroll untuk dimensi 03 / 03";
+  const scrollHint = "Lanjut Scroll";
 
   return (
     <section
@@ -1111,7 +1085,7 @@ function ScrollProblemSolution() {
         ref={runwayRef}
         className="relative h-[470svh] min-h-[2950px] sm:h-[490svh] sm:min-h-[3250px]"
       >
-        <div className="sticky top-16 flex h-[calc(100svh-4rem)] min-h-[540px] flex-col overflow-hidden sm:top-[72px] sm:h-[calc(100svh-72px)]">
+        <div className="sticky top-16 flex h-[calc(100svh-4rem)] min-h-[540px] flex-col overflow-hidden [contain:layout_style] sm:top-[72px] sm:h-[calc(100svh-72px)]">
           {/* Whisper-subtle clinical dot grid radially feathered at the edges */}
           <div
             aria-hidden="true"
@@ -1124,10 +1098,10 @@ function ScrollProblemSolution() {
             }}
           />
 
-          {/* Calm ambient wash subtly shifting per stage */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute top-1/2 -right-28 h-80 w-80 -translate-y-1/2 rounded-full blur-3xl transition-colors duration-700 ${currentStage.ambientGlow}`}
+          {/* Calm ambient wash subtly crossfading per stage */}
+          <AmbientRadialGlow
+            activeTone={currentStage.ambientTone}
+            className="top-1/2 -right-36 h-[28rem] w-[28rem] -translate-y-1/2"
           />
 
           <div className="relative mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6">
@@ -1169,7 +1143,7 @@ function ScrollProblemSolution() {
                     <span>Scroll ke bawah</span>
                     <motion.span
                       aria-hidden="true"
-                      animate={{ y: [0, 3, 0] }}
+                      animate={activeStage === 0 ? { y: [0, 3, 0] } : undefined}
                       transition={{
                         duration: 1.8,
                         repeat: Infinity,
@@ -1299,7 +1273,7 @@ function ScrollProblemSolution() {
                   {currentStage.code} / 0{STAGES.length}
                 </span>
                 <span className="hidden text-xs font-medium text-slate-500 sm:inline">
-                  — {currentStage.label}
+                  {currentStage.label}
                 </span>
               </div>
 

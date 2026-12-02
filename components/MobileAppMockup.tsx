@@ -133,7 +133,11 @@ export function MobileAppMockup() {
       {/* Soft ambient clinical glow behind smartphone */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-[3rem] bg-gradient-to-tr from-teal-200/50 via-sky-200/35 to-emerald-100/40 blur-2xl"
+        className="pointer-events-none absolute -inset-10 rounded-[3.5rem]"
+        style={{
+          background:
+            "radial-gradient(ellipse at 42% 52%, rgb(153 246 228 / 0.42) 0%, rgb(186 230 253 / 0.28) 46%, transparent 72%)",
+        }}
       />
 
       {/* Floating Desktop Callouts (Top-Left Privacy & Bottom-Right XAI) */}

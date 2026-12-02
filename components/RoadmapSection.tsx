@@ -133,7 +133,7 @@ export function RoadmapSection() {
                     className="flex flex-1 flex-col"
                   >
                     <article
-                      className={`flex flex-1 flex-col rounded-3xl border p-5 transition-all duration-200 sm:p-6 ${style.card}`}
+                      className={`flex flex-1 flex-col rounded-3xl border p-5 transition-colors duration-200 sm:p-6 ${style.card}`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span

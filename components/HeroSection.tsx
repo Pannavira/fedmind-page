@@ -31,11 +31,19 @@ export function HeroSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-[440px] w-[440px] rounded-full bg-sky-200/35 blur-3xl"
+        className="pointer-events-none absolute -top-28 -right-8 h-[540px] w-[540px] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, rgb(186 230 253 / 0.42) 0%, transparent 70%)",
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 -left-24 h-[400px] w-[400px] rounded-full bg-teal-200/25 blur-3xl"
+        className="pointer-events-none absolute -bottom-32 -left-28 h-[500px] w-[500px] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, rgb(153 246 228 / 0.32) 0%, transparent 70%)",
+        }}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -225,7 +233,7 @@ export function HeroSection() {
             <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-xs text-slate-500">
               <ShieldCheck className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
               <span>
-                Simulasi interaktif FEDMIND Prototype 1 — coba tab Visual, Audio,
+                Simulasi interaktif FEDMIND Prototype 1, coba tab Visual, Audio,
                 Teks &amp; menu bawah
               </span>
             </p>
