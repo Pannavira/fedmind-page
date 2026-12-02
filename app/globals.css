@@ -242,6 +242,94 @@ dialog.fedmind-dialog[open]:not([data-closing])::backdrop {
   }
 }
 
+/* Floating phone callout animations & screen-hover visibility (compositor-only) */
+@keyframes mockup-bob-y {
+  0%,
+  100% {
+    translate: 0 -7px;
+  }
+
+  50% {
+    translate: 0 7px;
+  }
+}
+
+@keyframes mockup-drift-x-tl {
+  0%,
+  100% {
+    transform: translate3d(-5px, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(5px, 0, 0);
+  }
+}
+
+@keyframes mockup-drift-x-br {
+  0%,
+  100% {
+    transform: translate3d(5px, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-5px, 0, 0);
+  }
+}
+
+.mockup-callout {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition: opacity 220ms ease-out;
+}
+
+.mockup-float-tl,
+.mockup-float-br {
+  translate: 0 0;
+  transform: translate3d(0, 0, 0);
+}
+
+.mockup-stage:has(.mockup-screen:hover) .mockup-callout {
+  opacity: 0;
+  transition-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mockup-callout {
+    transition:
+      opacity 280ms ease-out,
+      scale 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mockup-stage:has(.mockup-screen:hover) .mockup-callout {
+    transition-duration: 180ms, 200ms, 200ms;
+    transition-timing-function: ease-out;
+  }
+
+  .mockup-stage:has(.mockup-screen:hover) .mockup-callout--tl {
+    scale: 0.92;
+    translate: -12px -6px;
+  }
+
+  .mockup-stage:has(.mockup-screen:hover) .mockup-callout--br {
+    scale: 0.92;
+    translate: 12px 6px;
+  }
+
+  .mockup-float-tl {
+    animation:
+      mockup-bob-y 5.2s ease-in-out -1.2s infinite,
+      mockup-drift-x-tl 6.8s ease-in-out -2.4s infinite;
+  }
+
+  .mockup-float-br {
+    animation:
+      mockup-bob-y 5.8s ease-in-out -3.6s infinite,
+      mockup-drift-x-br 7.4s ease-in-out -0.9s infinite;
+  }
+}
+
 /* Living clinical palette animation for hero highlight text */
 @keyframes hero-gradient-flow {
   0% {

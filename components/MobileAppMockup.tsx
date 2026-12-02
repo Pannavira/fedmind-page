@@ -78,6 +78,29 @@ const FACS_FRAMES = [
   { time: "13.2", status: "Wajah Terdeteksi Jelas • Ekspresi Konsisten", eyeOpen: 70 },
 ];
 
+const FLOATING_CALLOUTS = [
+  {
+    id: "privacy",
+    positionClass: "-left-16 top-16 mockup-callout--tl",
+    floatClass: "mockup-float-tl",
+    cardBorderClass: "border-teal-200/80",
+    iconBoxClass: "bg-teal-50 text-teal-700",
+    Icon: ShieldCheck,
+    title: "ONNX Runtime v2.4",
+    subtitle: "100% Komputasi Lokal",
+  },
+  {
+    id: "xai",
+    positionClass: "-right-12 bottom-24 mockup-callout--br",
+    floatClass: "mockup-float-br",
+    cardBorderClass: "border-sky-200/80",
+    iconBoxClass: "bg-sky-50 text-sky-700",
+    Icon: Sparkles,
+    title: "PHQ-8 • Shapley XAI",
+    subtitle: "FACS + Prosodi + E5",
+  },
+] as const;
+
 export function MobileAppMockup() {
   const baseId = useId();
   const [navTab, setNavTab] = useState<BottomNavTab>("simulasi");
@@ -106,45 +129,51 @@ export function MobileAppMockup() {
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[385px] lg:max-w-[404px]">
+    <div className="mockup-stage relative mx-auto w-full max-w-[385px] lg:max-w-[404px]">
       {/* Soft ambient clinical glow behind smartphone */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-4 rounded-[3rem] bg-gradient-to-tr from-teal-200/50 via-sky-200/35 to-emerald-100/40 blur-2xl"
       />
 
-      {/* Floating Desktop Privacy Callout (Top-Left) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-16 top-16 z-20 hidden items-center gap-2 rounded-2xl border border-teal-200/80 bg-white/95 px-3 py-2 shadow-lg shadow-slate-900/5 backdrop-blur-sm xl:flex"
-      >
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
-          <ShieldCheck className="h-4 w-4" />
-        </span>
-        <div className="leading-tight">
-          <p className="text-[11px] font-bold text-[#0F172A]">ONNX Runtime v2.4</p>
-          <p className="text-[10px] text-slate-500">100% Komputasi Lokal</p>
-        </div>
-      </div>
-
-      {/* Floating Desktop XAI Callout (Bottom-Right) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-12 bottom-24 z-20 hidden items-center gap-2 rounded-2xl border border-sky-200/80 bg-white/95 px-3 py-2 shadow-lg shadow-slate-900/5 backdrop-blur-sm xl:flex"
-      >
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-50 text-sky-700">
-          <Sparkles className="h-4 w-4" />
-        </span>
-        <div className="leading-tight">
-          <p className="text-[11px] font-bold text-[#0F172A]">PHQ-8 • Shapley XAI</p>
-          <p className="text-[10px] text-slate-500">FACS + Prosodi + E5</p>
-        </div>
-      </div>
+      {/* Floating Desktop Callouts (Top-Left Privacy & Bottom-Right XAI) */}
+      {FLOATING_CALLOUTS.map(
+        ({
+          id,
+          positionClass,
+          floatClass,
+          cardBorderClass,
+          iconBoxClass,
+          Icon,
+          title,
+          subtitle,
+        }) => (
+          <div
+            key={id}
+            aria-hidden="true"
+            className={`mockup-callout pointer-events-none absolute z-20 hidden xl:block ${positionClass}`}
+          >
+            <div
+              className={`${floatClass} flex items-center gap-2 rounded-2xl border ${cardBorderClass} bg-white/95 px-3 py-2 shadow-lg shadow-slate-900/5 backdrop-blur-sm`}
+            >
+              <span
+                className={`flex h-7 w-7 items-center justify-center rounded-lg ${iconBoxClass}`}
+              >
+                <Icon className="h-4 w-4" />
+              </span>
+              <div className="leading-tight">
+                <p className="text-[11px] font-bold text-[#0F172A]">{title}</p>
+                <p className="text-[10px] text-slate-500">{subtitle}</p>
+              </div>
+            </div>
+          </div>
+        )
+      )}
 
       {/* Realistic Android Smartphone Frame */}
       <div className="relative z-10 rounded-[2.65rem] border-[6px] border-[#0F172A] bg-[#0F172A] p-1.5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.3)]">
         {/* Inner App Screen */}
-        <div className="flex flex-col overflow-hidden rounded-[2.15rem] bg-[#F4F7F9] text-[#0F172A]">
+        <div className="mockup-screen flex flex-col overflow-hidden rounded-[2.15rem] bg-[#F4F7F9] text-[#0F172A]">
           {/* Android Status Bar (adapts to teal header on Home screen!) */}
           <div
             className={`flex items-center justify-between px-5 pt-2.5 pb-1.5 text-[10.5px] font-semibold transition-colors ${
