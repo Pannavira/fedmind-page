@@ -23,12 +23,8 @@ const caveat = Caveat({
 
 export function HeroSection() {
   return (
-    <section className="relative z-0 overflow-x-clip bg-[#F8FAFC] pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28">
-      {/* Subtle Clinical Dot Grid + Calm Ambient Accents (feathered at bottom for seamless scroll) */}
-      <div
-        aria-hidden="true"
-        className="clinical-grid-bg hero-grid-fade pointer-events-none absolute inset-0 opacity-75"
-      />
+    <section className="relative z-0 overflow-x-clip bg-transparent pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28">
+      {/* Calm Ambient Accents (living refracted dot grid is rendered globally behind) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 right-0 h-[440px] w-[440px] rounded-full bg-sky-200/35 blur-3xl"

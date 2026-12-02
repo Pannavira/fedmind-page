@@ -70,6 +70,17 @@ h4,
   background-size: 28px 28px;
 }
 
+/* Compositor-isolated living water background layer */
+.water-surface-layer {
+  contain: strict;
+}
+
+@media (forced-colors: active) {
+  .water-surface-layer {
+    display: none;
+  }
+}
+
 /* Soft bottom dissolve so the hero dot matrix transitions seamlessly into the next section */
 .hero-grid-fade {
   -webkit-mask-image: linear-gradient(to bottom,
@@ -397,6 +408,10 @@ dialog.fedmind-dialog[open]:not([data-closing])::backdrop {
 }
 
 /* Monumental editorial display wordmark for the footer */
+.footer-wordmark-shell {
+  overflow: visible;
+}
+
 .footer-wordmark-stage {
   container-type: inline-size;
 }
@@ -436,6 +451,14 @@ dialog.fedmind-dialog[open]:not([data-closing])::backdrop {
 }
 
 @media (forced-colors: active) {
+
+  .fluid-wordmark-canvas {
+    display: none;
+  }
+
+  .fluid-wordmark-dom {
+    opacity: 1 !important;
+  }
 
   .footer-wordmark-text,
   .footer-wordmark-hyphen {

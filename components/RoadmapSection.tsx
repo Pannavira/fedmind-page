@@ -58,7 +58,7 @@ export function RoadmapSection() {
     <section
       id="roadmap-section"
       aria-labelledby="roadmap-heading"
-      className="relative scroll-mt-20 border-b border-slate-200/80 bg-white py-20 sm:py-24 lg:py-28"
+      className="relative scroll-mt-20 border-b border-slate-200/80 bg-white/74 py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}

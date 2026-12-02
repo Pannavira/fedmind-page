@@ -839,13 +839,12 @@ function ReducedMotionProblemSolution() {
     <section
       id="problem-solution"
       aria-labelledby="problem-solution-heading"
-      className="relative z-10 scroll-mt-16 border-b border-slate-200/80 bg-white py-16 sm:scroll-mt-[72px] sm:py-20 lg:py-24"
+      className="relative z-10 scroll-mt-16 border-b border-slate-200/80 py-16 sm:scroll-mt-[72px] sm:py-20 lg:py-24"
+      style={{
+        background:
+          "linear-gradient(to bottom, rgb(255 255 255 / 0) 0px, rgb(255 255 255 / 0.74) 128px, rgb(255 255 255 / 0.74) 100%)",
+      }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#F8FAFC] to-transparent"
-      />
-
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Flow 1: Centered Intro */}
         <div className="mx-auto max-w-3xl text-center">
@@ -1072,32 +1071,18 @@ function ScrollProblemSolution() {
     <section
       id="problem-solution"
       aria-labelledby="problem-solution-heading"
-      className="relative z-10 scroll-mt-16 border-b border-slate-200/80 bg-white sm:scroll-mt-[72px]"
+      className="relative z-10 scroll-mt-16 border-b border-slate-200/80 sm:scroll-mt-[72px]"
+      style={{
+        background:
+          "linear-gradient(to bottom, rgb(255 255 255 / 0) 0px, rgb(255 255 255 / 0.74) 128px, rgb(255 255 255 / 0.74) 100%)",
+      }}
     >
-      {/* Seamless top transition continuing from Hero's #F8FAFC ground */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#F8FAFC] to-transparent"
-      />
-
       {/* Scroll Runway: Flow 1 (Big Title) → Flow 2 (Context) → Flow 3 (3 Metrics) → Flow 4 (Accordion 01 → 02 → 03) */}
       <div
         ref={runwayRef}
         className="relative h-[470svh] min-h-[2950px] sm:h-[490svh] sm:min-h-[3250px]"
       >
         <div className="sticky top-16 flex h-[calc(100svh-4rem)] min-h-[540px] flex-col overflow-hidden [contain:layout_style] sm:top-[72px] sm:h-[calc(100svh-72px)]">
-          {/* Whisper-subtle clinical dot grid radially feathered at the edges */}
-          <div
-            aria-hidden="true"
-            className="clinical-grid-bg pointer-events-none absolute inset-0 opacity-35"
-            style={{
-              WebkitMaskImage:
-                "radial-gradient(ellipse 68% 58% at 50% 48%, #000 0%, transparent 100%)",
-              maskImage:
-                "radial-gradient(ellipse 68% 58% at 50% 48%, #000 0%, transparent 100%)",
-            }}
-          />
-
           {/* Calm ambient wash subtly crossfading per stage */}
           <AmbientRadialGlow
             activeTone={currentStage.ambientTone}

@@ -937,18 +937,6 @@ function DesktopScrollPillars() {
   return (
     <div ref={runwayRef} className="relative h-[280svh] min-h-[1880px]">
       <div className="sticky top-[72px] flex h-[calc(100svh-72px)] min-h-[600px] flex-col overflow-hidden [contain:layout_style]">
-        {/* Whisper-soft feathered clinical dot matrix */}
-        <div
-          aria-hidden="true"
-          className="clinical-grid-bg pointer-events-none absolute inset-0 opacity-35"
-          style={{
-            WebkitMaskImage:
-              "radial-gradient(ellipse 72% 62% at 50% 50%, #000 0%, transparent 100%)",
-            maskImage:
-              "radial-gradient(ellipse 72% 62% at 50% 50%, #000 0%, transparent 100%)",
-          }}
-        />
-
         {/* Dual calm ambient washes crossfading cleanly per active pillar */}
         <AmbientRadialGlow
           activeTone={activePillar.accent}
@@ -1208,7 +1196,7 @@ export function PillarsSection() {
     <section
       id="pillars-section"
       aria-label="Tiga Pilar Utama FED-MIND"
-      className="relative scroll-mt-16 border-b border-slate-200/80 bg-[#F8FAFC] sm:scroll-mt-[72px]"
+      className="relative scroll-mt-16 border-b border-slate-200/80 bg-[#F8FAFC]/30 sm:scroll-mt-[72px]"
     >
       {prefersReducedMotion ? (
         <StackedPillarsView prefersReducedMotion />

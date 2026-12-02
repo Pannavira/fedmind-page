@@ -5,11 +5,12 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { GITHUB_RELEASES_URL, NAV_ITEMS } from "@/lib/fedmind-data";
+import { FluidWordmark } from "./FluidWordmark";
 import { Reveal } from "./MotionProvider";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#F8FAFC] text-[#0F172A]">
+    <footer className="relative z-10 overflow-hidden bg-transparent text-[#0F172A]">
       {/* Subtle clinical ambient atmosphere rising softly behind the monumental wordmark */}
       <div
         aria-hidden="true"
@@ -130,12 +131,8 @@ export function Footer() {
         </div>
 
         {/* Monumental Edge-to-Edge Brand Typography Centerpiece */}
-        <Reveal y={18} className="footer-wordmark-stage w-full py-4 sm:py-6 lg:py-8">
-          <span className="footer-wordmark-display inline-flex w-full items-baseline justify-center whitespace-nowrap font-display font-extrabold leading-[0.92] tracking-[-0.045em] select-none transition-transform duration-500 ease-out hover:-translate-y-1 motion-reduce:hover:translate-y-0">
-            <span className="footer-wordmark-text py-[0.05em]">FED</span>
-            <span className="footer-wordmark-hyphen py-[0.05em]">-</span>
-            <span className="footer-wordmark-text py-[0.05em] pr-[0.045em]">MIND</span>
-          </span>
+        <Reveal y={18} className="w-full">
+          <FluidWordmark />
         </Reveal>
 
         {/* Minimal Bottom Copyright & Privacy Bar */}
