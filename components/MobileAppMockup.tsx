@@ -133,11 +133,7 @@ export function MobileAppMockup() {
       {/* Soft ambient clinical glow behind smartphone */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-10 rounded-[3.5rem]"
-        style={{
-          background:
-            "radial-gradient(ellipse at 42% 52%, rgb(153 246 228 / 0.42) 0%, rgb(186 230 253 / 0.28) 46%, transparent 72%)",
-        }}
+        className="pointer-events-none absolute -inset-4 rounded-[3rem] bg-gradient-to-tr from-teal-200/50 via-sky-200/35 to-emerald-100/40 blur-2xl"
       />
 
       {/* Floating Desktop Callouts (Top-Left Privacy & Bottom-Right XAI) */}
@@ -180,11 +176,10 @@ export function MobileAppMockup() {
         <div className="mockup-screen flex flex-col overflow-hidden rounded-[2.15rem] bg-[#F4F7F9] text-[#0F172A]">
           {/* Android Status Bar (adapts to teal header on Home screen!) */}
           <div
-            className={`flex items-center justify-between px-5 pt-2.5 pb-1.5 text-[10.5px] font-semibold transition-colors ${
-              navTab === "home"
+            className={`flex items-center justify-between px-5 pt-2.5 pb-1.5 text-[10.5px] font-semibold transition-colors ${navTab === "home"
                 ? "bg-[#0D9D8F] text-white/95"
                 : "bg-white text-slate-700"
-            }`}
+              }`}
           >
             <span className="tabular-nums">11:28</span>
             <span
@@ -195,11 +190,10 @@ export function MobileAppMockup() {
               <span className="text-[9px] font-bold opacity-80">4G</span>
               <Wifi className="h-3 w-3" aria-hidden="true" />
               <span
-                className={`rounded border px-1 py-0 text-[9px] font-bold leading-tight ${
-                  navTab === "home"
+                className={`rounded border px-1 py-0 text-[9px] font-bold leading-tight ${navTab === "home"
                     ? "border-white/70 text-white"
                     : "border-slate-400 text-slate-700"
-                }`}
+                  }`}
               >
                 90
               </span>
@@ -335,11 +329,10 @@ export function MobileAppMockup() {
                         key={pill.id}
                         type="button"
                         onClick={() => setHomeFilter(pill.id)}
-                        className={`flex-1 rounded-full py-1 text-center transition-colors ${
-                          homeFilter === pill.id
+                        className={`flex-1 rounded-full py-1 text-center transition-colors ${homeFilter === pill.id
                             ? "bg-[#0D9488] text-white shadow-2xs"
                             : "text-slate-600 hover:text-[#0F172A]"
-                        }`}
+                          }`}
                       >
                         {pill.label}
                       </button>
@@ -407,11 +400,10 @@ export function MobileAppMockup() {
                           tabIndex={isSelected ? 0 : -1}
                           onClick={() => setSubTab(tab.id)}
                           onKeyDown={(e) => handleSubTabKeyDown(e, idx)}
-                          className={`min-h-[34px] py-2 text-center text-[10.5px] font-bold transition-colors ${
-                            isSelected
+                          className={`min-h-[34px] py-2 text-center text-[10.5px] font-bold transition-colors ${isSelected
                               ? "text-[#0D9488]"
                               : "text-slate-500 hover:text-slate-800"
-                          }`}
+                            }`}
                         >
                           {tab.label}
                         </button>
@@ -774,9 +766,8 @@ export function MobileAppMockup() {
                       <div className="flex items-center justify-between text-[10px]">
                         <span className="inline-flex items-center gap-1.5 font-semibold text-slate-100">
                           <span
-                            className={`h-2 w-2 rounded-full ${
-                              activeWave.active ? "bg-sky-400" : "bg-amber-400"
-                            }`}
+                            className={`h-2 w-2 rounded-full ${activeWave.active ? "bg-sky-400" : "bg-amber-400"
+                              }`}
                             aria-hidden="true"
                           />
                           t={activeWave.t} dtk:{" "}
@@ -810,15 +801,14 @@ export function MobileAppMockup() {
                               )}
                               <span
                                 style={{ height: `${bar.h}%` }}
-                                className={`w-full max-w-[5px] rounded-full transition-colors ${
-                                  bar.active
+                                className={`w-full max-w-[5px] rounded-full transition-colors ${bar.active
                                     ? isPast
                                       ? "bg-sky-400"
                                       : "bg-sky-800/90"
                                     : isPast
                                       ? "bg-amber-400"
                                       : "bg-amber-700/70"
-                                }`}
+                                  }`}
                               />
                             </button>
                           );
@@ -1178,18 +1168,16 @@ export function MobileAppMockup() {
                 className="flex flex-col items-center gap-0.5 py-0.5"
               >
                 <span
-                  className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
-                    navTab === "home"
+                  className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${navTab === "home"
                       ? "bg-[#0D9488] text-white"
                       : "text-slate-500 hover:text-slate-800"
-                  }`}
+                    }`}
                 >
                   <Home className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span
-                  className={`text-[9.5px] font-semibold ${
-                    navTab === "home" ? "text-[#0D9488]" : "text-slate-500"
-                  }`}
+                  className={`text-[9.5px] font-semibold ${navTab === "home" ? "text-[#0D9488]" : "text-slate-500"
+                    }`}
                 >
                   Home
                 </span>
@@ -1203,18 +1191,16 @@ export function MobileAppMockup() {
                 className="flex flex-col items-center gap-0.5 py-0.5"
               >
                 <span
-                  className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
-                    navTab === "simulasi"
+                  className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${navTab === "simulasi"
                       ? "bg-[#0D9488] text-white"
                       : "text-slate-500 hover:text-slate-800"
-                  }`}
+                    }`}
                 >
                   <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span
-                  className={`text-[9.5px] font-semibold ${
-                    navTab === "simulasi" ? "text-[#0D9488]" : "text-slate-500"
-                  }`}
+                  className={`text-[9.5px] font-semibold ${navTab === "simulasi" ? "text-[#0D9488]" : "text-slate-500"
+                    }`}
                 >
                   Simulasi
                 </span>
@@ -1228,16 +1214,14 @@ export function MobileAppMockup() {
                 className="relative -mt-6 flex flex-col items-center gap-0.5"
               >
                 <span
-                  className={`flex h-11 w-11 items-center justify-center rounded-full bg-[#0D9488] text-white shadow-lg shadow-teal-600/35 ring-4 ring-white transition-transform hover:scale-105 ${
-                    navTab === "analisa" ? "bg-[#0F766E] scale-105" : ""
-                  }`}
+                  className={`flex h-11 w-11 items-center justify-center rounded-full bg-[#0D9488] text-white shadow-lg shadow-teal-600/35 ring-4 ring-white transition-transform hover:scale-105 ${navTab === "analisa" ? "bg-[#0F766E] scale-105" : ""
+                    }`}
                 >
                   <BarChart3 className="h-4.5 w-4.5" aria-hidden="true" />
                 </span>
                 <span
-                  className={`text-[9.5px] font-bold ${
-                    navTab === "analisa" ? "text-[#0D9488]" : "text-slate-600"
-                  }`}
+                  className={`text-[9.5px] font-bold ${navTab === "analisa" ? "text-[#0D9488]" : "text-slate-600"
+                    }`}
                 >
                   Analisa
                 </span>
@@ -1251,11 +1235,10 @@ export function MobileAppMockup() {
                 className="flex flex-col items-center gap-0.5 py-0.5"
               >
                 <span
-                  className={`relative flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
-                    navTab === "history"
+                  className={`relative flex h-7 w-12 items-center justify-center rounded-full transition-colors ${navTab === "history"
                       ? "bg-[#0D9488] text-white"
                       : "text-slate-500 hover:text-slate-800"
-                  }`}
+                    }`}
                 >
                   <Puzzle className="h-3.5 w-3.5" aria-hidden="true" />
                   <span
@@ -1266,9 +1249,8 @@ export function MobileAppMockup() {
                   </span>
                 </span>
                 <span
-                  className={`text-[9.5px] font-semibold ${
-                    navTab === "history" ? "text-[#0D9488]" : "text-slate-500"
-                  }`}
+                  className={`text-[9.5px] font-semibold ${navTab === "history" ? "text-[#0D9488]" : "text-slate-500"
+                    }`}
                 >
                   History
                 </span>
@@ -1282,18 +1264,16 @@ export function MobileAppMockup() {
                 className="flex flex-col items-center gap-0.5 py-0.5"
               >
                 <span
-                  className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
-                    navTab === "settings"
+                  className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${navTab === "settings"
                       ? "bg-[#0D9488] text-white"
                       : "text-slate-500 hover:text-slate-800"
-                  }`}
+                    }`}
                 >
                   <Settings className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span
-                  className={`text-[9.5px] font-semibold ${
-                    navTab === "settings" ? "text-[#0D9488]" : "text-slate-500"
-                  }`}
+                  className={`text-[9.5px] font-semibold ${navTab === "settings" ? "text-[#0D9488]" : "text-slate-500"
+                    }`}
                 >
                   Settings
                 </span>

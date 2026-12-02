@@ -31,19 +31,11 @@ export function HeroSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -right-8 h-[540px] w-[540px] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgb(186 230 253 / 0.42) 0%, transparent 70%)",
-        }}
+        className="pointer-events-none absolute -top-24 right-0 h-[440px] w-[440px] rounded-full bg-sky-200/35 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-28 h-[500px] w-[500px] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgb(153 246 228 / 0.32) 0%, transparent 70%)",
-        }}
+        className="pointer-events-none absolute -bottom-28 -left-24 h-[400px] w-[400px] rounded-full bg-teal-200/25 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -41,9 +41,9 @@ export function scrollPageTo(
 export type AmbientGlowTone = "teal" | "sky" | "indigo";
 
 const AMBIENT_GLOW_GRADIENTS: Record<AmbientGlowTone, string> = {
-  teal: "radial-gradient(circle, rgb(153 246 228 / 0.34) 0%, transparent 70%)",
-  sky: "radial-gradient(circle, rgb(186 230 253 / 0.38) 0%, transparent 70%)",
-  indigo: "radial-gradient(circle, rgb(199 210 254 / 0.34) 0%, transparent 70%)",
+  teal: "radial-gradient(circle closest-side, rgb(153 246 228 / 0.34) 0%, transparent 100%)",
+  sky: "radial-gradient(circle closest-side, rgb(186 230 253 / 0.38) 0%, transparent 100%)",
+  indigo: "radial-gradient(circle closest-side, rgb(199 210 254 / 0.34) 0%, transparent 100%)",
 };
 
 const AMBIENT_GLOW_TONES: AmbientGlowTone[] = ["teal", "sky", "indigo"];
@@ -64,9 +64,8 @@ export function AmbientRadialGlow({
       {AMBIENT_GLOW_TONES.map((tone) => (
         <span
           key={tone}
-          className={`absolute inset-0 rounded-full transition-opacity duration-700 ${
-            activeTone === tone ? "opacity-100" : "opacity-0"
-          }`}
+          className={`absolute inset-0 rounded-full transition-opacity duration-700 ${activeTone === tone ? "opacity-100" : "opacity-0"
+            }`}
           style={{ background: AMBIENT_GLOW_GRADIENTS[tone] }}
         />
       ))}
